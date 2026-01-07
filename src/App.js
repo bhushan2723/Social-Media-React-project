@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import "./App.css";
+import Header from "./Components/Header";
+import Footer from "./Components/Footer";
+import Sidebar from "./Components/Sidebar";
+import CreatePost from "./Components/CreatePost";
+import PostList from "./Components/PostList";
+import PostListProvider from "./Store/Post-List-Store";
+import { useState } from "react";
 
 function App() {
+  const [selectedTab, setSelectedTab] = useState("Home");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <PostListProvider>
+      <div className="app-container">
+        <Sidebar
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
+
+        <div className="contain">
+          <Header />
+
+          {selectedTab === "Home" ? (
+            <PostList />
+          ) : (
+            <CreatePost />
+          )}
+
+          <Footer />
+        </div>
+      </div>
+    </PostListProvider>
   );
 }
 
